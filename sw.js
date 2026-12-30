@@ -1,5 +1,5 @@
 // 한 번 연 뒤에는 인터넷 없이도 열려요
-const NAME='grader-6268023e54',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
+const NAME='grader-8531f4a32d',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('grader-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
